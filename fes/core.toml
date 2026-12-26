@@ -4,6 +4,7 @@
 # scripts/ci_simulations.py; both read them from here.
 version = 1
 family = "spectrum"
+fes_ref = "31a01702eab8559e5a3fdf4742f85ee1ccc2969a"
 cores = ["fes.spectrum"]
 # DE25 HDMI+PR shell personas this family supplies (paths from sources/misteross).
 hdmi_pr_personas = ["boards/de25nano/spectrum/hdmi_pr_persona/persona_spectrum.py"]
