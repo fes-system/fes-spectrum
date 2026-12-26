@@ -541,6 +541,8 @@ int main(int argc, char** argv) {
                  '--output-dir', str(diag_dir)],
                 check=True,
             )
+            # The persona runs the 48K only: give it the image's first page, the 48K ROM.
+            (diag_dir / 'firmware-48k.rom').write_bytes((diag_dir / 'firmware.rom').read_bytes()[:16384])
             tb_path = work / 'spec_tb.cpp'
             tb_path.write_text(spec_tb, encoding='utf-8')
             subprocess.run(
@@ -570,7 +572,7 @@ int main(int argc, char** argv) {
             )
             res = subprocess.run(
                 [str(work / 'obj-spectrum' / 'Vhdmi_pr_realcore_slot_spectrum'),
-                 str(diag_dir / 'firmware.rom'), str(diag_dir / 'tape.pzx')],
+                 str(diag_dir / 'firmware-48k.rom'), str(diag_dir / 'tape.pzx')],
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(res.returncode, 0, msg=res.stdout + res.stderr)
