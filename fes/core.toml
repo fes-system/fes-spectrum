@@ -1,7 +1,6 @@
 # The Spectrum family's contract with fes (ADR 0013, docs/native-core-repos.md).
-# In-tree until fes-system/fes-spectrum exists, so it has no fes_ref. Its
-# recipes left config/core-recipes.toml and its simulations left
-# scripts/ci_simulations.py; both read them from here.
+# fes reads this family's recipes and simulations from here. fes_ref is the fes
+# commit the family builds against.
 version = 1
 family = "spectrum"
 fes_ref = "31a01702eab8559e5a3fdf4742f85ee1ccc2969a"
