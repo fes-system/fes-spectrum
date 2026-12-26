@@ -14,11 +14,9 @@ it, the same as in fes. `lane:deano` keeps Lander off a PR.
 
 ## Merge gate here
 
-- **CI:** none yet. fes's `core-ci.yml` assembles this repository into fes at
-  `fes_ref`, and that fes still carries its own copy of the Spectrum, so the
-  workflow is added when `fes_ref` moves past the Spectrum's removal from fes.
-  Until then the PR lists the tests it ran in an assembled tree, and Lander
-  runs them.
+- **CI:** `FES core CI` is green on the exact head. It assembles this
+  repository into fes at `fes_ref` and runs the family's smoke simulations and
+  Python tests. Quartus and nextpnr builds are not part of it; list any you ran.
 - **HIL:** not owed on the PR. It is owed at the pin, where the nightly runs
   the core on a kit.
 
