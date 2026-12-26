@@ -511,7 +511,8 @@ int main(int argc, char** argv) {
     // 6. Wait for FVI1 raw capture writes and turbo tape decode into $8100..$8103.
     const uint8_t expected[4] = {0xa5, 0x3c, 0x81, 0x7e};
     auto ram = [&](unsigned off) {
-        return root.hdmi_pr_realcore_slot_spectrum__DOT__machine__DOT__ram__DOT__bank__BRA__1__KET____DOT__mem[off];
+        // $8100 is in bank 2, as the 128K machine maps a 48K's $8000.
+        return root.hdmi_pr_realcore_slot_spectrum__DOT__machine__DOT__ram__DOT__bank__BRA__2__KET____DOT__mem[off];
     };
     bool tape_decoded = false;
     for (uint64_t step_n = 0; step_n < 120000000ull; ++step_n) {
