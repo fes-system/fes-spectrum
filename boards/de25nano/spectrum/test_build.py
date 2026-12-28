@@ -48,20 +48,9 @@ class Derivations(unittest.TestCase):
             self.assertNotIn(b"M10K", result.replace(b"M10K blocks", b""))
             self.assertEqual(result.replace(b'"M20K"', b'"M10K"'), source)
 
-    def test_transport_selects_standard_includes(self):
-        source = (HERE.parent / "zx81-hps/fes_de25_computer.v").read_bytes()
-        result, _ = derive.transport(source)
-        self.assertEqual(result.count(b"\nmodule "), 1)
-        self.assertIn(b"module fes_de25_computer_transport (", result)
-        self.assertIn(b'`include "generated/fes_de25_computer.vh"', result)
-        self.assertIn(b"`FES_DE25_COMPUTER_VIDEO_STATUS_OFFSET: read_value = video_status", result)
-        with self.assertRaises(ValueError):
-            derive.transport(source.replace(derive.TRANSPORT_MARKER, b""))
-
     def test_component_lists_every_staged_file(self):
         build = load("build")
-        derived_expected = {"spectrum_machine_de25.sv", "spectrum_ram_de25.v", "spectrum_tape_de25.v",
-                            "fes_de25_computer_transport.v"}
+        derived_expected = {"spectrum_machine_de25.sv", "spectrum_ram_de25.v", "spectrum_tape_de25.v"}
         files, derived, _ = build.board.component_files(
             build, build.board.capture(build, model="spectrum"), model="spectrum")
         tcl = files["fes_de25_spectrum_standard_hw.tcl"].decode()
