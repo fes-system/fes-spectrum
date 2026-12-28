@@ -43,8 +43,6 @@ def sources(output):
         path = output / name.replace(".v", "_de25.v")
         path.write_bytes(derive.retarget_ram(name, (SPECTRUM / name).read_bytes())[0])
         derived.append(path)
-    transport = output / "fes_de25_computer_transport.v"
-    transport.write_bytes(derive.transport((BOARD / "zx81-hps/fes_de25_computer.v").read_bytes())[0])
     (output / "generated").mkdir(exist_ok=True)
     window_header = BOARD / "shared-rtl/generated/fes_de25_hps_window.vh"
     (output / "generated/fes_de25_hps_window.vh").write_bytes(window_header.read_bytes())
@@ -52,7 +50,7 @@ def sources(output):
              SHARED / "fes_de25_hps_window_capture.v", SHARED / "fes_de25_raw_capture.v", SHARED / "fes_de25_pcm_capture.v",
              BOARD / "shared-rtl/fes_de25_hps_window_control.v", COMMON / "rtl/fes_hps_ddr_guard.v",
              BOARD / "scanout/fes_de25_min_session_display.v", BOARD / "scanout/fes_de25_min_scanout.v"]
-    return [*extra, transport, BOARD / "ramtest/sdram.v",
+    return [*extra, SHARED / "fes_de25_computer_transport.v", BOARD / "ramtest/sdram.v",
             HERE / "fes_spectrum_core.v", SHARED / "fes_gp_crossing.v", SHARED / "fes_firmware_upload.v",
             SHARED / "fes_media_sdram.v", HERE / "fes_spectrum_firmware_rom.v",
             SHARED / "fes_computer_mailbox.v", COMMON / "rtl/fes_machine_model.sv", SHARED / "fes_menu_control.v",
@@ -68,7 +66,7 @@ def sources(output):
 
 def includes():
     return [SPECTRUM, COMMON / "generated", COMMON / "rtl", SHARED / "generated",
-            BOARD / "zx81-hps", BOARD / "scanout", BOARD / "scanout/generated",
+            SHARED, BOARD / "scanout", BOARD / "scanout/generated",
             BOARD / "pc386", Z80]
 
 

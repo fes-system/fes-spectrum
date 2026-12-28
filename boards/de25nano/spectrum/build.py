@@ -92,8 +92,6 @@ def component_files(sources):
     for name in derive.RAM_FILES:
         target = name.replace(".v", "_de25.v")
         files[target], derived[target] = derive.retarget_ram(name, sources[CORE + name])
-    files["fes_de25_computer_transport.v"], derived["fes_de25_computer_transport.v"] = derive.transport(
-        sources[BOARD + "zx81-hps/fes_de25_computer.v"])
     return files, derived
 
 

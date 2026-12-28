@@ -3,7 +3,7 @@
 # commit the family builds against.
 version = 1
 family = "spectrum"
-fes_ref = "2d5144b51f2143506f4f6f374d0f0b07f51da0e8"
+fes_ref = "ba1646dd5eaa3ac80805ed23afe9819ce7d6ec48"
 cores = ["fes.spectrum"]
 # DE25 HDMI+PR shell personas this family supplies (paths from sources/misteross).
 hdmi_pr_personas = ["boards/de25nano/spectrum/hdmi_pr_persona/persona_spectrum.py"]
