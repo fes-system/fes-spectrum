@@ -231,7 +231,7 @@ class SpectrumHdmiPersonaTest(unittest.TestCase):
 
     def test_persona_roots_carry_the_window_guard(self):
         from boards.de25nano.producers import hdmi_pr_shell_personas
-        self.assertIn("boards/de25nano/pc386/derive.py", hdmi_pr_shell_personas.persona_module("spectrum").source_roots())
+        self.assertIn("boards/de25nano/machine/window_guard.py", hdmi_pr_shell_personas.persona_module("spectrum").source_roots())
 
     def test_persona_rtl_passes_verilator_lint(self):
         if shutil.which("verilator") is None:
