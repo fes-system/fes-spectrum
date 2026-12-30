@@ -45,7 +45,7 @@ def source_roots() -> set[str]:
     return {
         "boards/de25nano/spectrum/hdmi_pr_persona",
         "boards/de25nano/spectrum/derive.py",
-        "boards/de25nano/pc386/derive.py",
+        "boards/de25nano/machine/window_guard.py",
         "boards/de25nano/shared-rtl/fes_computer_mailbox.v",
         "boards/de25nano/shared-rtl/fes_firmware_upload.v",
         "boards/de25nano/shared-rtl/fes_de25_raw_capture.v",
@@ -104,8 +104,8 @@ def stage_sources(project: Path, output: Path) -> str:
         derived, _ = spec_derive.retarget_ram(name, (spec_rtl / name).read_bytes())
         (dst / name).write_bytes(derived)
     (dst / "spectrum_ula.sv").write_bytes(retarget_spectrum_ula_100mhz((spec_rtl / "spectrum_ula.sv").read_bytes()))
-    pc386_derive = load(BOARD / "pc386/derive.py", "explore_pc386_derive")
-    guard_derived, _ = pc386_derive.retarget_window_guard(
+    window = load(BOARD / "machine/window_guard.py", "explore_window_guard")
+    guard_derived, _ = window.retarget_window_guard(
         (ROOT / "sources/misteross/cores/fes-common/rtl/fes_hps_ddr_guard.v").read_bytes()
     )
     (dst / "fes_hps_ddr_guard.v").write_bytes(guard_derived)
